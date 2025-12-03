@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ram Kumar - Full Stack Developer & Data Analyst</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f172a;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        nav.scrolled {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #60a5fa;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: #ffffff;
+            transition: all 0.3s;
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 6rem 2rem 2rem;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            animation: fadeInLeft 1s ease;
+        }
+
+        .hero-subtitle {
+            color: #60a5fa;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .hero-role {
+            font-size: 1.8rem;
+            color: #cbd5e1;
+            margin-bottom: 1rem;
+        }
+
+        .hero-tagline {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #94a3b8;
+            margin-bottom: 1rem;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.875rem 2rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid #3b82f6;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(59, 130, 246, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            position: relative;
+            animation: fadeInRight 1s ease;
+        }
+
+        .image-wrapper {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            margin: 0 auto;
+        }
+
+        .image-glow {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #3b82f6, #a78bfa);
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.3;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        .profile-image {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(59, 130, 246, 0.5);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .section-alt {
+            background: rgba(30, 41, 59, 0.5);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 3rem;
+        }
+
+        /* About Section */
+        .about-content {
+            color: #cbd5e1;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .about-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .mission-box, .vision-box {
+            background: rgba(15, 23, 42, 0.5);
+            padding: 2rem;
+            border-radius: 0.75rem;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .mission-box h3 {
+            color: #60a5fa;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .vision-box {
+            border-color: rgba(167, 139, 250, 0.2);
+        }
+
+        .vision-box h3 {
+            color: #a78bfa;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background: #1e293b;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            text-align: center;
+            border: 1px solid #334155;
+            transition: all 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: scale(1.05);
+            border-color: #3b82f6;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+        }
+
+        .skill-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .skill-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: rgba(15, 23, 42, 0.5);
+            padding: 2.5rem;
+            border-radius: 0.75rem;
+            border: 1px solid #334155;
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            transform: scale(1.05);
+            border-color: #3b82f6;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+        }
+
+        .service-icon {
+            color: #60a5fa;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: #94a3b8;
+        }
+
+        /* Education Section */
+        .education-timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .education-item {
+            background: #1e293b;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            margin-bottom: 2rem;
+            border: 1px solid #334155;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .education-item:hover {
+            border-color: #3b82f6;
+        }
+
+        .education-item::before {
+            content: '';
+            position: absolute;
+            left: -2.5rem;
+            top: 2rem;
+            width: 20px;
+            height: 20px;
+            background: #3b82f6;
+            border-radius: 50%;
+            border: 3px solid #0f172a;
+        }
+
+        .education-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .education-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .education-school {
+            color: #60a5fa;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-year {
+            color: #94a3b8;
+        }
+
+        .education-description {
+            color: #cbd5e1;
+            margin-bottom: 1rem;
+        }
+
+        .education-focus {
+            margin-top: 1rem;
+        }
+
+        .education-focus h4 {
+            color: #cbd5e1;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-focus p,
+        .education-focus ul {
+            color: #94a3b8;
+        }
+
+        .education-focus ul {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: rgba(15, 23, 42, 0.5);
+            padding: 2.5rem;
+            border-radius: 0.75rem;
+            border: 1px solid #334155;
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            border-color: #3b82f6;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(59, 130, 246, 0.2);
+        }
+
+        .project-header {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-icon {
+            background: rgba(59, 130, 246, 0.2);
+            padding: 1rem;
+            border-radius: 50%;
+            font-size: 1.5rem;
+        }
+
+        .project-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-meta {
+            color: #60a5fa;
+            margin-bottom: 1rem;
+        }
+
+        .project-description {
+            color: #cbd5e1;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-tag {
+            padding: 0.5rem 1rem;
+            background: rgba(34, 197, 94, 0.2);
+            color: #4ade80;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+        }
+
+        .project-highlights h4 {
+            color: #cbd5e1;
+            margin-bottom: 0.75rem;
+        }
+
+        .project-highlights ul {
+            color: #94a3b8;
+            margin-left: 1.5rem;
+        }
+
+        .project-highlights li {
+            margin-bottom: 0.5rem;
+        }
+
+        .achievements-card {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(167, 139, 250, 0.1));
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .achievements-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            text-align: center;
+        }
+
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .contact-btn.email {
+            background: #3b82f6;
+        }
+
+        .contact-btn.linkedin {
+            background: #0a66c2;
+        }
+
+        .contact-btn.github {
+            background: #374151;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(30, 41, 59, 0.5);
+            border-top: 1px solid #334155;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        footer p {
+            color: #94a3b8;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: rgba(15, 23, 42, 0.98);
+                flex-direction: column;
+                padding: 2rem;
+                transition: right 0.3s;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-role {
+                font-size: 1.4rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .image-wrapper {
+                width: 300px;
+                height: 300px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mission-vision {
+                grid-template-columns: 1fr;
+            }
+
+            .education-timeline {
+                padding-left: 1rem;
+            }
+
+            .education-item::before {
+                left: -1.5rem;
+            }
+
+            .contact-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .contact-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-role {
+                font-size: 1.2rem;
+            }
+
+            .image-wrapper {
+                width: 250px;
+                height: 250px;
+            }
+
+            .btn {
+                padding: 0.75rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">Ram Kumar</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#education" class="nav-link">Education</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <p class="hero-subtitle">Hello, I'm</p>
+                <h1 class="hero-title">Ram Kumar</h1>
+                <h2 class="hero-role">Full Stack Developer & Data Analyst</h2>
+                <p class="hero-tagline">"Transforming ideas into powerful digital solutions — from code to insights."</p>
+                <p class="hero-description">Crafting intelligent digital solutions with curiosity and precision.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">Let's Connect</a>
+                    <a href="#projects" class="btn btn-secondary">View Work</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="image-wrapper">
+                    <div class="image-glow"></div>
+                    <img src="ramkumar.jpg" alt="Ram Kumar" class="profile-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-alt">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <p>Passionate about building intelligent digital solutions through code and data, I'm an aspiring Full Stack Developer and Data Analytics enthusiast with a strong passion for learning and innovation. My journey began with curiosity about how technology shapes our world, which soon turned into a deep interest in building interactive, data-driven digital solutions. I enjoy combining logic, creativity, and analytical thinking to craft meaningful web experiences.</p>
+                <p>I believe in writing clean, efficient code and designing solutions that are both functional and user-friendly. Beyond coding, I spend time exploring new technologies, improving my skills, and experimenting with data visualization and automation tools to solve real-world problems.</p>
+                <div class="mission-vision">
+                    <div class="mission-box">
+                        <h3>Mission</h3>
+                        <p>To build intelligent and user-focused digital solutions that combine creativity,clean code, and data-driven insights.</p>
+                    </div>
+                    <div class="vision-box">
+                        <h3>Vision</h3>
+                        <p>To create a future where technology and data work together to make everyday experiences smarter, simpler, and more meaningful.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">Skills</h2>
+            <p class="section-subtitle">Blending web development and data analytics to build intelligent digital solutions</p>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">🟧</div>
+                    <div class="skill-name">HTML</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🟦</div>
+                    <div class="skill-name">CSS</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">☕</div>
+                    <div class="skill-name">JAVA</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🛢</div>
+                    <div class="skill-name">SQL</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🐍</div>
+                    <div class="skill-name">PYTHON</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">💡</div>
+                    <div class="skill-name">Innovation</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section-alt">
+        <div class="container">
+            <h2 class="section-title">Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">💻</div>
+                    <h3>Frontend Development</h3>
+                    <p>Focused on building responsive, user-friendly interfaces using modern JavaScript frameworks.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3>UI/UX Design</h3>
+                    <p>Designing intuitive and visually appealing interfaces focused on user experience and accessibility.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <h3>Full Stack Development</h3>
+                    <p>Building complete web applications from front-end design to backend logic and database integration.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">⚡</div>
+                    <h3>Performance Optimization</h3>
+                    <p>Ensuring fast, responsive, and optimized web applications for smooth performance across all devices.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <div class="container">
+            <h2 class="section-title">Education Journey</h2>
+            <p class="section-subtitle">From a curious learner to a passionate developer — growing through code, data, and creativity</p>
+            <div class="education-timeline">
+                <div class="education-item">
+                    <div class="education-header">
+                        <div>
+                            <div class="education-title">Higher Secondary Education (Bio-Maths Stream)</div>
+                            <div class="education-school">Bharathidasan Matric Higher Secondary School | Pallipet</div>
+                        </div>
+                        <div class="education-year">2020 – 2021</div>
+                    </div>
+                    <p class="education-description">Completed higher secondary with a focus on Biology and Mathematics, securing 79.1%. Built a strong analytical mindset and curiosity toward technology and innovation through science and problem-solving activities.</p>
+                    <div class="education-focus">
+                        <h4>Core Focus:</h4>
+                        <p>Biology • Mathematics • Physics • Chemistry</p>
+                        <h4 style="margin-top: 1rem;">Achievements:</h4>
+                        <ul>
+                            <li>Scored distinction in HSC board examinations</li>
+                            <li>Participated in inter-school science exhibitions</li>
+                            <li>Recognized for consistent academic excellence</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="education-item">
+                    <div class="education-header">
+                        <div>
+                            <div class="education-title">Secondary Education (SSLC)</div>
+                            <div class="education-school">St. Mary's Matric Higher Secondary School | Pallipet</div>
+                        </div>
+                        <div class="education-year">2018 – 2019</div>
+                    </div>
+                    <p class="education-description">Secured 67.2% and developed a strong foundation in Mathematics and Science. This stage sparked an early interest in computers and logical reasoning.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section-alt">
+        <div class="container">
+            <h2 class="section-title">Projects</h2>
+            <p class="section-subtitle">Notable work and achievements</p>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-icon">🚨</div>
+                        <div class="project-info">
+                            <h3>Real-Time Infrastructure Alert System</h3>
+                            <div class="project-meta">Team Lead | NIC Project</div>
+                        </div>
+                    </div>
+                    <p class="project-description">Led team project at NIC to develop a real-time infrastructure alert system</p>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-icon">💳</div>
+                        <div class="project-info">
+                            <h3>Single Card Solution for Multiple Bank Accounts</h3>
+                            <div class="project-meta">Final Year Innovation Project</div>
+                        </div>
+                    </div>
+                    <p class="project-description">Presented innovative solution for consolidating multiple bank accounts into a single card system</p>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-icon">🔢</div>
+                        <div class="project-info">
+                            <h3>Vehicle Number Plate Recognition System</h3>
+                            <div class="project-meta">Dhanalakshmi Srinivasan Engineering College | Team Project | 2024</div>
+                        </div>
+                    </div>
+                    <p class="project-description">Developed a real-time vehicle number plate recognition system using Raspberry Pi / Arduino and camera modules. Implemented Python-based image processing algorithms with OpenCV to achieve accurate plate detection and recognition in varying lighting and traffic conditions.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">OpenCV</span>
+                        <span class="tech-tag">Raspberry Pi</span>
+                        <span class="tech-tag">Arduino</span>
+                    </div>
+                    <div class="project-highlights">
+                        <h4>Highlights:</h4>
+                        <ul>
+                            <li>Achieved high accuracy in real-time number plate detection</li>
+                            <li>Optimized system for speed and reliable performance</li>
+                            <li>Appreciated by faculty for innovative implementation</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="project-card achievements-card">
+                    <h3>🏅 Additional Achievements</h3>
+                    <ul>
+                        <li>Won recognition in college hackathon and technical symposiums for creative problem-solving</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="contact-content">
+                <h2 class="section-title">Let's Connect</h2>
+                <p class="section-subtitle">Interested in collaborating? Reach out to me!</p>
